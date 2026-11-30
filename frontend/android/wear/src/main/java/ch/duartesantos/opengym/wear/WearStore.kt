@@ -187,7 +187,17 @@ object WearStore {
         _heartRate.value = bpm
         readings.addLast(at to bpm)
         while (readings.size > 20_000) readings.removeFirst()
+        // GymTrack: the session's heart rate so far, to the phone every two minutes while the
+        // workout runs, so it has one whether the workout ends here or there, and even if the
+        // last message at the end goes missing (lib/watch-sync.js sessionHr keeps the latest).
+        if (at - lastSessionHrSent >= SESSION_HR_EVERY_MS) {
+            val wid = _state.value.workout?.id
+            if (wid != null) { lastSessionHrSent = at; sendSessionHr(wid) }
+        }
     }
+
+    private var lastSessionHrSent = 0L
+    private const val SESSION_HR_EVERY_MS = 120_000L
 
     fun clearHeartRate() { _heartRate.value = null }
 
