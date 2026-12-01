@@ -3989,4 +3989,5 @@ export default {
   "Worked out for age 35. Add your year of birth in Settings, About you, for a closer number.": "محسوب لعمر 35. أضف سنة ميلادك في الإعدادات، عنك، لرقم أدق.",
   "Add it now": "أضفه الآن",
   "Year of birth and sex, for calories and strength levels": "سنة الميلاد والجنس، للسعرات ومستويات القوة",
+  "Saved: {0}": "المحفوظة: {0}",
 }

@@ -3,12 +3,12 @@ import { useStore } from '../store/useStore.js'
 import Icon from '../components/Icon.jsx'
 import CardHead from '../components/CardHead.jsx'
 import { Button } from '../components/ui.jsx'
-import { findFoodSheet, amountSheet, recipeSheet, targetsSheet, extraBurnSheet, macroLine, MEAL_LABEL } from '../components/FoodSheets.jsx'
+import { findFoodSheet, amountSheet, recipesSheet, targetsSheet, extraBurnSheet, macroLine, MEAL_LABEL } from '../components/FoodSheets.jsx'
 import { MEALS, dayEntries, dayTotals, mealTotals, averages, targetsOf, recipeNutrients, dayBudget, copyMeal } from '../lib/nutrition.js'
 import { burnedOn, extraOn, removeExtra, runCalorieInfo, workoutCalories } from '../lib/calories.js'
 import { runsOn, runDistance } from '../lib/runs.js'
 import { todayISO, isoOf, fmtDate, fmtNum, uid } from '../lib/format.js'
-import { t } from '../lib/i18n.js'
+import { t, tn } from '../lib/i18n.js'
 import { tappable } from '../lib/use-sheet-keyboard.js'
 import { aiChatSheet } from '../components/AiChatSheet.jsx'
 
@@ -125,15 +125,11 @@ export default function Nutrition() {
       </div>
     })}
 
-    <div className="card">
-      <CardHead icon="list" tint="var(--purple)" title={t('Recipes')} sub={t('Your smoothies, shakes and batch cooking, logged by the serving.')}
-        action={<Button size="sm" variant="ghost" icon="plus" onClick={() => recipeSheet(null)}>{t('New')}</Button>} />
-      {(S.recipes || []).length > 0 && <div className="list">
-        {(S.recipes || []).map(r => <div key={r.id} className="item" {...tappable(() => recipeSheet(r))}>
-          <div className="grow"><div className="tt">{r.name}</div><div className="ss">{macroLine(recipeNutrients(r).perServing)}</div></div>
-          <Icon name="chevronRight" className="chev" />
-        </div>)}
-      </div>}
+    {/* Your recipes are a list to manage, not food eaten: one line here, the list in a sheet. */}
+    <div className="card tap-host" {...tappable(recipesSheet)}>
+      <CardHead icon="list" tint="var(--purple)" title={t('Recipes')}
+        sub={(S.recipes || []).length ? t('Saved: {0}', S.recipes.length) : t('Your smoothies, shakes and batch cooking, logged by the serving.')}
+        action={<Icon name="chevronRight" className="chev" />} />
     </div>
 
     {week.days > 1 && <div className="card">

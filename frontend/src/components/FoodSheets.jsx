@@ -335,6 +335,25 @@ function RecipeEditor({ close, recipe }) {
 }
 export const recipeSheet = recipe => ui().openSheet(close => <RecipeEditor close={close} recipe={recipe} />)
 
+/** Your recipes: each with its serving, a tap to edit it, and New. */
+function Recipes({ close }) {
+  const S = useStore(s => s.S)
+  const list = S.recipes || []
+  return <>
+    <h3>{t('Recipes')}</h3>
+    <div className="small muted" style={{ marginBottom: 10 }}>{t('Your smoothies, shakes and batch cooking, logged by the serving.')}</div>
+    {list.length > 0 && <div className="list">
+      {list.map(r => <div key={r.id} className="item" role="button" tabIndex={0} onClick={() => { close(); recipeSheet(r) }}>
+        <div className="grow"><div className="tt">{r.name}</div><div className="ss">{macroLine(recipeNutrients(r).perServing)}</div></div>
+        <Icon name="chevronRight" className="chev" />
+      </div>)}
+    </div>}
+    <div style={{ height: 10 }} />
+    <Button variant="tinted" icon="plus" onClick={() => { close(); recipeSheet(null) }}>{t('New recipe')}</Button>
+  </>
+}
+export const recipesSheet = () => ui().openSheet(close => <Recipes close={close} />)
+
 /* ---------- targets ---------- */
 
 function Targets({ close }) {

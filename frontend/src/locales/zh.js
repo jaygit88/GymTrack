@@ -3934,4 +3934,5 @@ export default {
   "Worked out for age 35. Add your year of birth in Settings, About you, for a closer number.": "按 35 岁计算。在设置、关于你中填写出生年份可以更准确。",
   "Add it now": "现在添加",
   "Year of birth and sex, for calories and strength levels": "出生年份和性别，用于热量和力量水平",
+  "Saved: {0}": "已保存：{0}",
 }

@@ -3934,4 +3934,5 @@ export default {
   "Worked out for age 35. Add your year of birth in Settings, About you, for a closer number.": "Policzone dla wieku 35 lat. Dodaj rok urodzenia w Ustawieniach, O tobie, aby było dokładniej.",
   "Add it now": "Dodaj teraz",
   "Year of birth and sex, for calories and strength levels": "Rok urodzenia i płeć, do kalorii i poziomów siły",
+  "Saved: {0}": "Zapisane: {0}",
 }

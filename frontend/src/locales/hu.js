@@ -3937,4 +3937,5 @@ export default {
   "Worked out for age 35. Add your year of birth in Settings, About you, for a closer number.": "35 éves korra számolva. Add meg a születési éved a Beállítások, Rólad alatt a pontosabb számhoz.",
   "Add it now": "Megadom most",
   "Year of birth and sex, for calories and strength levels": "Születési év és nem, a kalóriához és az erőszintekhez",
+  "Saved: {0}": "Mentve: {0}",
 }

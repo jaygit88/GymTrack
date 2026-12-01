@@ -3931,4 +3931,5 @@ export default {
   "Worked out for age 35. Add your year of birth in Settings, About you, for a closer number.": "Пораховано для 35 років. Додай рік народження в Налаштування, Про тебе, для точності.",
   "Add it now": "Додати зараз",
   "Year of birth and sex, for calories and strength levels": "Рік народження і стать, для калорій і рівнів сили",
+  "Saved: {0}": "Збережено: {0}",
 }

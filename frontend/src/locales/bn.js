@@ -4013,4 +4013,5 @@ export default {
   "Worked out for age 35. Add your year of birth in Settings, About you, for a closer number.": "৩৫ বছর বয়স ধরে হিসাব। আরও সঠিক সংখ্যার জন্য সেটিংস, আপনার সম্পর্কে জন্মসাল যোগ করুন।",
   "Add it now": "এখনই যোগ করুন",
   "Year of birth and sex, for calories and strength levels": "জন্মসাল ও লিঙ্গ, ক্যালোরি ও শক্তির স্তরের জন্য",
+  "Saved: {0}": "সংরক্ষিত: {0}",
 }

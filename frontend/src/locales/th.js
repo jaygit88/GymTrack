@@ -3945,4 +3945,5 @@ export default {
   "Worked out for age 35. Add your year of birth in Settings, About you, for a closer number.": "คำนวณที่อายุ 35 เพิ่มปีเกิดใน การตั้งค่า, เกี่ยวกับคุณ เพื่อตัวเลขที่ใกล้เคียงขึ้น",
   "Add it now": "เพิ่มเลย",
   "Year of birth and sex, for calories and strength levels": "ปีเกิดและเพศ สำหรับแคลอรีและระดับความแข็งแรง",
+  "Saved: {0}": "บันทึกไว้: {0}",
 }
