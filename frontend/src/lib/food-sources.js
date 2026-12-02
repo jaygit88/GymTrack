@@ -119,6 +119,18 @@ export function rankProducts(term, hits) {
   return scored.sort((a, b) => weak(a) - weak(b) || b.score - a.score || b.uk - a.uk || a.i - b.i).map(x => x.h)
 }
 
+const LOOKUP_MAX = 15
+const LOOKUP_AT_ONCE = 6
+
+/** fn over items, at most `n` running at once; results in the items' order. */
+async function mapLimit(items, n, fn) {
+  const out = new Array(items.length)
+  let next = 0
+  const worker = async () => { while (next < items.length) { const i = next++; out[i] = await fn(items[i], i) } }
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, worker))
+  return out
+}
+
 /** Branded products by name, UK ones first. Throws when Open Food Facts cannot be reached at all. */
 export async function searchProducts(q, opts = {}) {
   const term = String(q || '').trim()
@@ -128,7 +140,15 @@ export async function searchProducts(q, opts = {}) {
     const url = `${OFF_SEARCH}/search?q=${encodeURIComponent(term)}&page_size=50&fields=${OFF_FIELDS},countries_tags`
     const d = await getJson(url, opts)
     const hits = Array.isArray(d?.hits) ? d.hits : []
-    return rankProducts(term, hits).map(offFood).filter(Boolean).slice(0, limit)
+    // The search's index often holds no nutrition values for a product (Dairylea Dunkers came
+    // back 23 times, none with calories), while the barcode lookup has them. So the best matches
+    // without values are looked up by barcode, a few at a time, and the search keeps its order.
+    const ranked = rankProducts(term, hits).slice(0, LOOKUP_MAX)
+    const foods = await mapLimit(ranked, LOOKUP_AT_ONCE, async h => offFood(h) ||
+      (h?.code ? await lookupBarcode(h.code, { ...opts, timeoutMs: 6000 }).catch(() => null) : null))
+    // The same product can be in the search twice (two entries for one barcode): once is enough.
+    const seen = new Set()
+    return foods.filter(f => f && !seen.has(f.id) && seen.add(f.id)).slice(0, limit)
   } catch (e) {
     // The new search down: the old one, asked twice, since it often answers 503 when busy.
     const old = `${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(term)}&search_simple=1&action=process&json=1&page_size=${limit}` +

@@ -81,3 +81,22 @@ describe('rankProducts', () => {
     expect(rankProducts('tesco greek yogurt', hits)[1].countries_tags).toEqual(['en:united-kingdom'])
   })
 })
+
+describe('name search fills in what the search index left out', () => {
+  it('looks up the matches without nutrition by barcode, keeping their order, once each', async () => {
+    const hits = [
+      { code: '5000000000111', product_name: 'Dairylea Dunkers', brands: ['Dairylea'], countries_tags: ['en:united-kingdom'] },
+      { code: '5000000000222', product_name: 'Dairylea Dunkers Jumbo', brands: ['Dairylea'], countries_tags: ['en:united-kingdom'], nutriments: { 'energy-kcal_100g': 240 } },
+      { code: '5000000000111', product_name: 'Dairylea Dunkers', brands: ['Dairylea'], countries_tags: ['en:united-kingdom'] },
+      { code: '5000000000333', product_name: 'Dairylea Dunkers Ritz', brands: ['Dairylea'] },
+    ]
+    const fetchFn = vi.fn(async url => {
+      if (url.includes('search.openfoodfacts')) return { ok: true, json: async () => ({ hits }) }
+      if (url.includes('/product/5000000000111')) return { ok: true, json: async () => ({ status: 1, product: { code: '5000000000111', product_name: 'Dairylea Dunkers', brands: 'Dairylea', nutriments: { 'energy-kcal_100g': 205, proteins_100g: 9 } } }) }
+      return { ok: true, json: async () => ({ status: 0 }) }
+    })
+    const got = await searchProducts('dairylea dunkers', { fetchFn })
+    expect(got.map(f => [f.name, f.per100.kcal])).toEqual([['Dairylea Dunkers, Dairylea', 205], ['Dairylea Dunkers Jumbo, Dairylea', 240]])
+    expect(fetchFn.mock.calls.filter(c => c[0].includes('/api/v2/product/')).length).toBe(3)
+  })
+})
