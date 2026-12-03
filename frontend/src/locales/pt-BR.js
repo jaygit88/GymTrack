@@ -2561,6 +2561,18 @@ export const PT_BR_OVERRIDES = {
   "Worked out for age 35. Add your year of birth in Settings, About you, for a closer number.": "Calculado para 35 anos. Adicione seu ano de nascimento em Configurações, Sobre você, para um número mais certo.",
   "Year of birth and sex, for calories and strength levels": "Ano de nascimento e sexo, para calorias e níveis de força",
   "Saved: {0}": "Salvas: {0}",
+  "1.8 g per kg of your trend weight ({0}) supports muscle growth.": "1,8 g por kg do seu peso de tendência ({0}) apoia o ganho de músculo.",
+  "Hold your weight while you train.": "Mantenha seu peso enquanto treina.",
+  "Log food on at least 6 of the 14 days, and weigh in a few times, to work out your maintenance.": "Registre comida em pelo menos 6 dos 14 dias e se pese algumas vezes para calcular sua manutenção.",
+  "No food logged in the last two weeks": "Nenhuma comida registrada nas últimas duas semanas",
+  "Nothing to change this week. Keep going.": "Nada a mudar esta semana. Continue.",
+  "That puts your maintenance at about {0} kcal a day.": "Isso coloca sua manutenção em cerca de {0} kcal por dia.",
+  "These open at the weight saved in the routine. With double progression the weight goes up once you reach the top of the rep range in every set.": "Eles começam com o peso salvo na rotina. Com dupla progressão, o peso sobe quando você chega ao topo da faixa de repetições em todas as séries.",
+  "Weigh in a few more times over the next days for a trend.": "Pese-se mais algumas vezes nos próximos dias para ter uma tendência.",
+  "Your aim": "Seu objetivo",
+  "Your weekly check-in is ready": "Sua revisão semanal está pronta",
+  "Your weight trend and food this week, and what to change.": "Sua tendência de peso e comida da semana, e o que mudar.",
+  "{0} kcal a day on {1} logged days": "{0} kcal por dia em {1} dias registrados",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

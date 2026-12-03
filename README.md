@@ -87,6 +87,13 @@ see it.
 - **Recipes:** smoothies, shakes and batch cooking from ingredients, logged by the serving.
 - **Targets:** a starting point for gaining muscle from your latest weigh-in, yours to change.
 
+### Weekly check-in
+After a weigh-in a week from the last one (or from its card on Home, or Daily targets), a page
+with your smoothed weight trend and its rate, your average logged day and the maintenance it
+implies, and the aim you pick (maintain, lean gain, faster gain). Then suggestions you Apply or
+Ignore one by one: a calorie target for that aim (moving at most 300 a week), protein at 1.8 g
+per kg of trend weight, double progression for lifts without a rule, and lifts that have stalled.
+
 ### Your week
 A short summary on Home from the week's last day until two days into the next: workouts, sets
 and the muscles with room for more, runs and distance against your planned runs, the average

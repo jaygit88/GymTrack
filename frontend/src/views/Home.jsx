@@ -13,6 +13,7 @@ import MeasureChangeCard from '../components/MeasureChangeCard.jsx'
 import AiReviewCard, { StallCard } from '../components/AiReviewCard.jsx'
 import RunningCard from '../components/RunningCard.jsx'
 import WeekSummaryCard from '../components/WeekSummaryCard.jsx'
+import CheckinCard from '../components/CheckinCard.jsx'
 import NutritionCard from '../components/NutritionCard.jsx'
 import { QuickWorkoutButton } from '../components/QuickWorkout.jsx'
 import { stalledGoals } from '../lib/measure-change.js'
@@ -64,6 +65,9 @@ export default function Home() {
 
     {/* The week in four lines, from its last day until two days into the next (lib/week-summary.js). */}
     <WeekSummaryCard S={S} />
+
+    {/* The weekly check-in, once it is due (lib/checkin.js). */}
+    <CheckinCard S={S} />
 
     {/* The streak opens its calendar from its text (CardHead open); the last seven days, the
         weekly-sets line and the party banner are buttons of their own inside it. */}

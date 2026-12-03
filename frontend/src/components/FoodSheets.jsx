@@ -379,6 +379,9 @@ function Targets({ close }) {
       {nudge.on && <Row title={t('Time')}><input type="time" className="food-time" value={nudge.time} onChange={e => setNudge(n => ({ ...n, time: e.target.value || '19:00' }))} /></Row>}
     </Section>}
     {sug && <><Button variant="tinted" onClick={() => setV(o => ({ ...o, kcal: sug.kcal, protein: sug.protein }))}>{t('Use the suggestion')}</Button><div style={{ height: 8 }} /></>}
+    {/* GymTrack: the targets from your own trend and food (views/WeeklyCheckIn.jsx), any time. */}
+    <Button variant="ghost" icon="chartLine" onClick={() => { close(); window.location.hash = '#/weekly-checkin' }}>{t('Weekly check-in')}</Button>
+    <div style={{ height: 8 }} />
     <Button variant="primary" onClick={() => {
       update(s => { s.nutritionTargets = v.kcal > 0 ? { ...v, earnBack: earn } : null; s.proteinNudge = nudge })
       // Turning the reminder on asks for notifications now, while the tap is fresh.

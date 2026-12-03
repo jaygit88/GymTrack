@@ -3409,3 +3409,5 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .ai-prop { margin-top: 8px; text-align: start; }
 .ai-prop-t { font-weight: 600; margin: 4px 0 6px; }
 .ai-prop-ex { margin: 0 0 8px; padding-left: 18px; font-size: var(--fs-footnote); line-height: 1.5; }
+.ci-sug-t { font-weight: 600; margin-bottom: 4px; }
+.ci-sug.ignored { opacity: .55; }

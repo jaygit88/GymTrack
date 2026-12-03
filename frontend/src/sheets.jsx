@@ -381,6 +381,11 @@ function BwSheet({ required, onDone, close, initial, edit }) {
     })
     close()
     if (onDone) onDone(n); else toast(editing ? t('Weigh-in updated') : t('Weight saved'))
+    // GymTrack: today's weigh-in, a week after the last check-in, opens the weekly check-in
+    // (views/WeeklyCheckIn.jsx). Not before a workout (`required`): that is no time for it.
+    if (!required && !editing && date === todayISO()) {
+      import('./lib/checkin.js').then(m => { if (m.checkinDue(S())) window.location.hash = '#/weekly-checkin' }).catch(() => {})
+    }
   }
   const recent = useMemo(() => allReadings(st.bodyweight).reverse().slice(0, 3), [st.bodyweight])
   return <>

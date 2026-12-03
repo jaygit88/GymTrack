@@ -79,6 +79,7 @@ const CoachChat = lazyView(() => import('./views/CoachChat.jsx'))
 const Measurements = lazyView(() => import('./views/Measurements.jsx'))
 const Running = lazyView(() => import('./views/Running.jsx'))
 const Nutrition = lazyView(() => import('./views/Nutrition.jsx'))
+const WeeklyCheckIn = lazyView(() => import('./views/WeeklyCheckIn.jsx'))
 const CoachIntake = lazyView(() => import('./views/CoachIntake.jsx'))
 const CoachSetup = lazyView(() => import('./views/CoachSetup.jsx'))
 const StructuralBalance = lazyView(() => import('./views/StructuralBalance.jsx'))
@@ -354,6 +355,7 @@ function Shell() {
       {isOn(S, 'body') && <Route path="/measurements" element={<Measurements />} />}
       <Route path="/running" element={<Running />} />
       <Route path="/nutrition" element={<Nutrition />} />
+      <Route path="/weekly-checkin" element={<WeeklyCheckIn />} />
       <Route path="/settings" element={<SettingsRoute />} />
       <Route path="/settings/:page" element={<SettingsRoute />} />
       {/* The Coach screens gate themselves on the instance config; the routes exist whenever the
