@@ -205,3 +205,10 @@ begin
   return now();
 end $$;
 grant execute on function gymtrack_sync(jsonb) to authenticated;
+
+-- Access for the signed-in app. Newer projects do not grant it to tables made in the SQL Editor;
+-- the row-level security above still limits every row to its owner.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on profile_state, workouts, workout_sets, runs, food_entries,
+  weigh_ins, measurements, exercise_log, inbox to authenticated;
+grant select on daily_summary, exercise_progress to authenticated;
