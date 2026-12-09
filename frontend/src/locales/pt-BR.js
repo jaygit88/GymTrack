@@ -2573,6 +2573,19 @@ export const PT_BR_OVERRIDES = {
   "Your weekly check-in is ready": "Sua revisão semanal está pronta",
   "Your weight trend and food this week, and what to change.": "Sua tendência de peso e comida da semana, e o que mudar.",
   "{0} kcal a day on {1} logged days": "{0} kcal por dia em {1} dias registrados",
+  "Connected. Your data is in Supabase.": "Conectado. Seus dados estão no Supabase.",
+  "Copies your training, food, runs and weight to your own Supabase database, so Claude can read them from any chat. What Claude wants to change arrives on Home as a card you apply or dismiss.": "Copia seu treino, comida, corridas e peso para o seu próprio banco Supabase, para o Claude ler em qualquer conversa. O que o Claude quiser mudar chega ao Início como um cartão que você aplica ou dispensa.",
+  "Could not sign in": "Não foi possível entrar",
+  "Disconnected. Your data stays in Supabase until you delete it there.": "Desconectado. Seus dados ficam no Supabase até você apagá-los lá.",
+  "Fill in all four, then connect.": "Preencha os quatro e conecte.",
+  "Let Claude read your data from any chat": "Deixe o Claude ler seus dados em qualquer conversa",
+  "Log {0}": "Registrar {0}",
+  "Project URL and publishable key: Supabase, Project Settings, API. The email and password are the user you added under Authentication.": "URL do projeto e chave publishable: Supabase, Project Settings, API. O email e a senha são do usuário que você criou em Authentication.",
+  "Put a routine on your plan": "Colocar uma rotina no seu plano",
+  "Signed in": "Conectado",
+  "Signed in, but the first sync failed: {0}": "Conectado, mas a primeira sincronização falhou: {0}",
+  "Weigh-in of {0}": "Pesagem de {0}",
+  "Your Supabase project": "Seu projeto Supabase",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

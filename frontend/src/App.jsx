@@ -80,6 +80,7 @@ const Measurements = lazyView(() => import('./views/Measurements.jsx'))
 const Running = lazyView(() => import('./views/Running.jsx'))
 const Nutrition = lazyView(() => import('./views/Nutrition.jsx'))
 const WeeklyCheckIn = lazyView(() => import('./views/WeeklyCheckIn.jsx'))
+const CloudSetup = lazyView(() => import('./views/CloudSetup.jsx'))
 const CoachIntake = lazyView(() => import('./views/CoachIntake.jsx'))
 const CoachSetup = lazyView(() => import('./views/CoachSetup.jsx'))
 const StructuralBalance = lazyView(() => import('./views/StructuralBalance.jsx'))
@@ -130,6 +131,9 @@ function Shell() {
   const loc = useLocation()
   const navType = useNavigationType()
   const { S, user, ready } = useStore()
+  // GymTrack: your data to your own Supabase for Claude, and Claude's changes back as cards
+  // (lib/cloud-sync.js). Off until Settings → Data & backup → Claude & Supabase is set up.
+  useEffect(() => { let stop = null; import('./lib/cloud-sync.js').then(m => { stop = m.startCloudSync({ useStore }) }).catch(() => {}); return () => stop?.() }, [])
   // GymTrack: the evening protein reminder opens Nutrition (lib/mobile.js).
   useEffect(() => onProteinNotificationOpen(() => navigate('/nutrition')), [])
   // iOS: whether timer sounds get past the ring/silent switch (Settings → Sounds). Page-level,
@@ -356,6 +360,7 @@ function Shell() {
       <Route path="/running" element={<Running />} />
       <Route path="/nutrition" element={<Nutrition />} />
       <Route path="/weekly-checkin" element={<WeeklyCheckIn />} />
+      <Route path="/claude-supabase" element={<CloudSetup />} />
       <Route path="/settings" element={<SettingsRoute />} />
       <Route path="/settings/:page" element={<SettingsRoute />} />
       {/* The Coach screens gate themselves on the instance config; the routes exist whenever the

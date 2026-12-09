@@ -14,6 +14,7 @@ import AiReviewCard, { StallCard } from '../components/AiReviewCard.jsx'
 import RunningCard from '../components/RunningCard.jsx'
 import WeekSummaryCard from '../components/WeekSummaryCard.jsx'
 import CheckinCard from '../components/CheckinCard.jsx'
+import CloudInbox from '../components/CloudInbox.jsx'
 import NutritionCard from '../components/NutritionCard.jsx'
 import { QuickWorkoutButton } from '../components/QuickWorkout.jsx'
 import { stalledGoals } from '../lib/measure-change.js'
@@ -57,6 +58,9 @@ export default function Home() {
       <div><h1>{user ? t('Hi {0}', user.name) : import.meta.env.VITE_TEST === '1' ? 'GymTrack Test' : 'GymTrack'}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
       <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
     </div>
+
+    {/* What Claude left in your Supabase inbox, as cards to apply (lib/cloud-sync.js). */}
+    <CloudInbox S={S} />
 
     {/* Today's food against your targets (lib/nutrition.js), a tap to the Nutrition tab. */}
     <NutritionCard S={S} />

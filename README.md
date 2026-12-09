@@ -120,6 +120,11 @@ limit. Answers come from Claude (Anthropic). What is sent is a summary (workouts
 exercise's best set, runs, body weight, measurement changes and goals, and your average day of food when you keep the diary), never notes, photos or
 your name. Each request is a small charge on your own Anthropic account.
 
+### Claude & Supabase
+Your data copied to your own free Supabase database, so Claude can read it from any chat and
+leave changes (a food to log, a routine to save or put on a day, a weigh-in) that the app shows
+on Home as cards to apply. Setup steps: [docs/SUPABASE.md](docs/SUPABASE.md).
+
 ### The app itself
 - Its own Android app ID (`com.jaygit88.gymtrack`), name and icon, so it installs next to the
   official openGym app, and a matching Wear OS app.

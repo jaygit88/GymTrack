@@ -1079,6 +1079,10 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     </>,
 
     data: () => <>
+      {/* GymTrack: your data in your own Supabase, for Claude (views/CloudSetup.jsx). */}
+      <Section>
+        <Row icon="sparkles" iconTint="var(--indigo)" title={t('Claude & Supabase')} subtitle={t('Let Claude read your data from any chat')} accessory="chevron" onClick={() => nav('/claude-supabase')} />
+      </Section>
       <Section title={t('Back up')}>
         <Row icon="share" iconTint="var(--blue)" title={t('Export backup (JSON)')} subtitle={hasMedia ? t('Without photos and videos') : undefined} accessory="chevron" onClick={doExport} tour="data-export" />
         {hasMedia && <Row icon="share" iconTint="var(--blue)" title={t('Export with photos & videos (.zip)')} accessory="chevron" onClick={doExportZip} />}
