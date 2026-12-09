@@ -1,9 +1,12 @@
+@file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+
 package ch.duartesantos.opengym.wear.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -315,9 +318,14 @@ fun SetScreen(s: SessionState, ei: Int, hr: Int?, onOverview: () -> Unit) {
             // little height to spare between the name, the tiles and Done.
             if (s.settings.show?.showHr != false) HrLine(hr, 14.sp)
         }
+        // GymTrack: one line, a touch smaller for a long name, and sliding by a few times when it
+        // still does not fit: two lines pushed Done off a round screen ("Band Kneeling Lat Pulldown").
+        val long = e.name.length > 18
         Text(
-            e.name, modifier = Modifier.padding(top = 2.dp).combinedClickable(role = Role.Button, onClick = onOverview),
-            fontWeight = FontWeight.Bold, fontSize = 15.sp, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            e.name,
+            modifier = Modifier.padding(top = 2.dp).then(if (long) Modifier.basicMarquee(iterations = 3) else Modifier)
+                .combinedClickable(role = Role.Button, onClick = onOverview),
+            fontWeight = FontWeight.Bold, fontSize = if (long) 14.sp else 15.sp, textAlign = TextAlign.Center, maxLines = 1,
         )
         if (s.settings.show?.showLast != false && e.last != null) Quiet(stringResource(R.string.last_time, e.last), 10.sp, lines = 1)
         Spacer(Modifier.height(6.dp))
@@ -338,7 +346,7 @@ fun SetScreen(s: SessionState, ei: Int, hr: Int?, onOverview: () -> Unit) {
                 ) { if (sel == f) editing = f else sel = f }
             }
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(8.dp))
         // Done: the one lime thing on the screen. A long press skips the set instead.
         Pill(
             stringResource(R.string.done), Modifier.widthIn(min = 96.dp), primary = true,
