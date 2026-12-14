@@ -4048,4 +4048,9 @@ export default {
   "Synced {0} at {1}": "تمت المزامنة {0} الساعة {1}",
   "Weigh-in of {0}": "وزن {0}",
   "Your Supabase project": "مشروعك على Supabase",
+  "Skip this set": "تخطَّ هذه المجموعة",
+  "Skip the rest of this exercise": "تخطَّ بقية هذا التمرين",
+  "Won’t count for progression today": "لن يُحتسب في التقدّم اليوم",
+  "Set {0} skipped. This exercise won’t count for progression today.": "تم تخطي المجموعة {0}. لن يُحتسب هذا التمرين في التقدّم اليوم.",
+  "Rest of this exercise skipped. It won’t count for progression today.": "تم تخطي بقية التمرين. لن يُحتسب في التقدّم اليوم.",
 }

@@ -3996,4 +3996,9 @@ export default {
   "Synced {0} at {1}": "Szinkronizálva: {0}, {1}",
   "Weigh-in of {0}": "Mérés: {0}",
   "Your Supabase project": "A Supabase-projekted",
+  "Skip this set": "Sorozat kihagyása",
+  "Skip the rest of this exercise": "A gyakorlat többi részének kihagyása",
+  "Won’t count for progression today": "Ma nem számít a progresszióba",
+  "Set {0} skipped. This exercise won’t count for progression today.": "{0}. sorozat kihagyva. Ez a gyakorlat ma nem számít a progresszióba.",
+  "Rest of this exercise skipped. It won’t count for progression today.": "A gyakorlat többi része kihagyva. Ma nem számít a progresszióba.",
 }

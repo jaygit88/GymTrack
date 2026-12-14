@@ -2586,6 +2586,10 @@ export const PT_BR_OVERRIDES = {
   "Signed in, but the first sync failed: {0}": "Conectado, mas a primeira sincronização falhou: {0}",
   "Weigh-in of {0}": "Pesagem de {0}",
   "Your Supabase project": "Seu projeto Supabase",
+  "Skip this set": "Pular esta série",
+  "Skip the rest of this exercise": "Pular o resto deste exercício",
+  "Set {0} skipped. This exercise won’t count for progression today.": "Série {0} pulada. Este exercício hoje não conta para a progressão.",
+  "Rest of this exercise skipped. It won’t count for progression today.": "Resto do exercício pulado. Hoje não conta para a progressão.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

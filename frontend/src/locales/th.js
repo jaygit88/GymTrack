@@ -4004,4 +4004,9 @@ export default {
   "Synced {0} at {1}": "ซิงก์เมื่อ {0} เวลา {1}",
   "Weigh-in of {0}": "น้ำหนัก {0}",
   "Your Supabase project": "โปรเจกต์ Supabase ของคุณ",
+  "Skip this set": "ข้ามเซ็ตนี้",
+  "Skip the rest of this exercise": "ข้ามส่วนที่เหลือของท่านี้",
+  "Won’t count for progression today": "วันนี้ไม่นับในความก้าวหน้า",
+  "Set {0} skipped. This exercise won’t count for progression today.": "ข้ามเซ็ต {0} แล้ว ท่านี้วันนี้จะไม่นับในความก้าวหน้า",
+  "Rest of this exercise skipped. It won’t count for progression today.": "ข้ามส่วนที่เหลือของท่านี้แล้ว วันนี้จะไม่นับในความก้าวหน้า",
 }

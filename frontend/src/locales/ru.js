@@ -3997,4 +3997,9 @@ export default {
   "Synced {0} at {1}": "Синхронизировано {0} в {1}",
   "Weigh-in of {0}": "Вес {0}",
   "Your Supabase project": "Ваш проект Supabase",
+  "Skip this set": "Пропустить этот подход",
+  "Skip the rest of this exercise": "Пропустить остаток упражнения",
+  "Won’t count for progression today": "Сегодня не учитывается в прогрессии",
+  "Set {0} skipped. This exercise won’t count for progression today.": "Подход {0} пропущен. Сегодня это упражнение не учитывается в прогрессии.",
+  "Rest of this exercise skipped. It won’t count for progression today.": "Остаток упражнения пропущен. Сегодня оно не учитывается в прогрессии.",
 }

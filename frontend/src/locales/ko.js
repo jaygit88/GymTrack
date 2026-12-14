@@ -3993,4 +3993,9 @@ export default {
   "Synced {0} at {1}": "{0} {1}에 동기화됨",
   "Weigh-in of {0}": "체중 {0}",
   "Your Supabase project": "내 Supabase 프로젝트",
+  "Skip this set": "이 세트 건너뛰기",
+  "Skip the rest of this exercise": "이 운동의 나머지 건너뛰기",
+  "Won’t count for progression today": "오늘은 진행에 반영되지 않아요",
+  "Set {0} skipped. This exercise won’t count for progression today.": "{0}세트를 건너뛰었어요. 이 운동은 오늘 진행에 반영되지 않아요.",
+  "Rest of this exercise skipped. It won’t count for progression today.": "이 운동의 나머지를 건너뛰었어요. 오늘은 진행에 반영되지 않아요.",
 }

@@ -4040,4 +4040,9 @@ export default {
   "Synced {0} at {1}": "Synkat {0} kl. {1}",
   "Weigh-in of {0}": "Vägning {0}",
   "Your Supabase project": "Ditt Supabase-projekt",
+  "Skip this set": "Hoppa över det här setet",
+  "Skip the rest of this exercise": "Hoppa över resten av övningen",
+  "Won’t count for progression today": "Räknas inte för progressionen i dag",
+  "Set {0} skipped. This exercise won’t count for progression today.": "Set {0} överhoppat. Övningen räknas inte för progressionen i dag.",
+  "Rest of this exercise skipped. It won’t count for progression today.": "Resten av övningen överhoppad. Den räknas inte för progressionen i dag.",
 }

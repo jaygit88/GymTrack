@@ -3993,4 +3993,9 @@ export default {
   "Synced {0} at {1}": "{0} को {1} पर सिंक हुआ",
   "Weigh-in of {0}": "{0} वज़न",
   "Your Supabase project": "आपका Supabase प्रोजेक्ट",
+  "Skip this set": "यह सेट छोड़ें",
+  "Skip the rest of this exercise": "इस एक्सरसाइज़ का बाकी हिस्सा छोड़ें",
+  "Won’t count for progression today": "आज प्रोग्रेशन में नहीं गिना जाएगा",
+  "Set {0} skipped. This exercise won’t count for progression today.": "सेट {0} छोड़ा गया। यह एक्सरसाइज़ आज प्रोग्रेशन में नहीं गिनी जाएगी।",
+  "Rest of this exercise skipped. It won’t count for progression today.": "एक्सरसाइज़ का बाकी हिस्सा छोड़ा गया। आज यह प्रोग्रेशन में नहीं गिनी जाएगी।",
 }

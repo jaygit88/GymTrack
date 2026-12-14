@@ -3993,4 +3993,9 @@ export default {
   "Synced {0} at {1}": "{0} {1} senkronize edildi",
   "Weigh-in of {0}": "{0} tartı",
   "Your Supabase project": "Supabase projen",
+  "Skip this set": "Bu seti atla",
+  "Skip the rest of this exercise": "Bu egzersizin kalanını atla",
+  "Won’t count for progression today": "Bugün ilerlemeye sayılmaz",
+  "Set {0} skipped. This exercise won’t count for progression today.": "{0}. set atlandı. Bu egzersiz bugün ilerlemeye sayılmaz.",
+  "Rest of this exercise skipped. It won’t count for progression today.": "Egzersizin kalanı atlandı. Bugün ilerlemeye sayılmaz.",
 }

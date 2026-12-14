@@ -3014,7 +3014,7 @@ describe('workout controls: the more menu and the set menu', () => {
   it('opens a per-set menu from the set number with drop, burst and remove', async () => {
     await mount([exercise('plain-bench', [false, false])])
     await act(async () => { container.querySelector('button[aria-label="Set 2"]').dispatchEvent(new dom.Event('click', { bubbles: true })) })
-    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Taken to failure', 'Drop set', 'Rest-pause burst', 'Copy this set', 'Film this set', 'Note', 'Make it a warm-up set', 'Rest after this set', 'Remove this set'])
+    expect(menuItemsOf(lastMenu()).map(it => it.label)).toEqual(['Taken to failure', 'Drop set', 'Rest-pause burst', 'Copy this set', 'Film this set', 'Note', 'Make it a warm-up set', 'Rest after this set', 'Skip this set', 'Remove this set'])
     expect(item('Make it a warm-up set').icon).toBe('sunrise')
 
     await act(async () => { item('Drop set').onClick() })
@@ -3712,8 +3712,36 @@ describe('the workout screen chrome (v1.3.11)', () => {
     expect(lastMenu().sections.map(g => g.more ? ['More', menuItemsOf({ sections: g.more }).map(it => it.label)] : g.items.filter(Boolean).map(it => it.label))).toEqual([
       ['Taken to failure', 'Drop set', 'Rest-pause burst', 'Copy this set', 'Film this set', 'Note'],
       ['More', ['Make it a warm-up set', 'Rest after this set']],
-      ['Remove this set'],
+      ['Skip this set', 'Remove this set'],
     ])
+  })
+
+  it('skips a set or the rest of an exercise, keeps it out of progression, and Undo brings both back', async () => {
+    await mount([exercise('plain-bench', [true, false, false, false])])
+    await click(container.querySelector('button[aria-label="Set 2"]'))
+    expect(item('Skip this set').icon).toBe('skipForward')
+    await act(async () => { item('Skip the rest of this exercise').onClick() })
+    expect(mocks.S.active.entries[0].sets.map(x => x.done)).toEqual([true])
+    expect(mocks.S.active.entries[0].noProg).toBe(true)
+    const [msg, opts] = mocks.toast.mock.calls.at(-1)
+    expect(msg).toBe('Rest of this exercise skipped. It won’t count for progression today.')
+    await act(async () => { opts.onAction() })
+    expect(mocks.S.active.entries[0].sets.map(x => x.done)).toEqual([true, false, false, false])
+    expect(mocks.S.active.entries[0].noProg).toBeUndefined()
+
+    await rerender()
+    await click(container.querySelector('button[aria-label="Set 4"]'))
+    expect(item('Skip the rest of this exercise')).toBeUndefined()
+    await act(async () => { item('Skip this set').onClick() })
+    expect(mocks.S.active.entries[0].sets).toHaveLength(3)
+    expect(mocks.S.active.entries[0].noProg).toBe(true)
+    expect(mocks.toast.mock.calls.at(-1)[0]).toBe('Set 4 skipped. This exercise won’t count for progression today.')
+  })
+
+  it('offers no skip on a logged set', async () => {
+    await mount([exercise('plain-bench', [true, false])])
+    await click(container.querySelector('button[aria-label="Set 1"]'))
+    expect(item('Skip this set')).toBeUndefined()
   })
 
   it('shows a thumbnail instead of the animation when animations are Small, and a tap brings it back', async () => {

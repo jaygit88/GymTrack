@@ -56,6 +56,7 @@ import { aiChatSheet } from '../components/AiChatSheet.jsx'
 import { aiReviewReady } from '../lib/ai-review-run.js'
 import { hasConsent } from '../lib/coach.js'
 import { sessionNoProg, setSessionNoProg, setEntryNoProg, joinSessionNoProg } from '../lib/session-noprog.js'
+import { skippableSpans, removeSpans } from '../lib/skip-sets.js'
 import { glyphOf } from '../lib/glyphs.js'
 import { markAllSetsDone, sessionHistory } from '../lib/backfill.js'
 import { bindWatchActions, markDiscarded } from '../lib/watch-sync.js'
@@ -145,7 +146,7 @@ const RTL_LETTER = /[֐-ࣿיִ-﷿ﹰ-﻿]/
 // enough to turn over, far shorter than the rest the set earns once both sides are held.
 const SWITCH_SIDES_SEC = 10
 
-function ExerciseBlock({ entryIdx, compact, dense, editing, onToggle, onToggleSide, onField, onAddSet, onRemoveSet, onAddWarmup, onKeepWarmups, onAskCoach, onRemoveSetAt, onCopySetAt, onStartTimed, onPairPrev, onPairNext, onSetRowRef, onProgressionSettings, onRest, onNoProg, routineUpdate, onSwap, onSwapBackup, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onRemoveExercise, busy }) {
+function ExerciseBlock({ entryIdx, compact, dense, editing, onToggle, onToggleSide, onField, onAddSet, onRemoveSet, onAddWarmup, onKeepWarmups, onAskCoach, onRemoveSetAt, onSkipSets, onCopySetAt, onStartTimed, onPairPrev, onPairNext, onSetRowRef, onProgressionSettings, onRest, onNoProg, routineUpdate, onSwap, onSwapBackup, onMoveUp, onMoveDown, canMoveUp, canMoveDown, onRemoveExercise, busy }) {
   // The block reads the state as its exercise sees it (lib/ex-unit.js): in the exercise's own
   // weight unit when it has one (#657), so its rows, steppers, plates, owned weights, "last time"
   // and records all speak that unit. Every change goes through inEntryUnit or the parent's
@@ -605,6 +606,10 @@ function ExerciseBlock({ entryIdx, compact, dense, editing, onToggle, onToggleSi
           !editing && { icon: 'timer', label: t('Rest after this set'), sub: ownRestHere == null ? t('Default ({0})', fmtRest(setRestDefault(i))) : ownRestHere === 0 ? t('No timer') : fmtRest(ownRestHere), onClick: () => openSetRest(i) },
         ] }] },
         { items: [
+          // Skipping (a tweaked wrist): the set goes like a removed one, and the exercise sits out
+          // of progression today, since fewer sets than planned says nothing about the weight.
+          onSkipSets && skippableSpans(entry.sets, i).length > 0 && { icon: 'skipForward', label: t('Skip this set'), sub: t('Won’t count for progression today'), onClick: () => onSkipSets(i, false) },
+          onSkipSets && skippableSpans(entry.sets, i, { rest: true }).length > 1 && { icon: 'skipForward', label: t('Skip the rest of this exercise'), sub: t('Won’t count for progression today'), onClick: () => onSkipSets(i, true) },
           { icon: 'trash', label: t('Remove this set'), danger: true, disabled: !editing && entry.sets.length <= setSpanAt(entry.sets, i)[1], onClick: () => onRemoveSetAt(i) },
         ] },
       ],
@@ -987,6 +992,37 @@ export function deleteActiveSet(idx, i, { editing = false } = {}) {
   }, true)
   const msg = warm ? t('Warm-up gone.') : stopped ? t('Set {0} gone. Its timer stopped too.', n) : t('Set {0} gone.', n)
   ui.toast(msg, { action: t('Undo'), onAction: () => undoDeleteSet(token) })
+  return true
+}
+/** "Skip this set" / "Skip the rest of this exercise": the open sets go (lib/skip-sets.js) and
+ *  the exercise is kept out of progression this session. One Undo brings back both. */
+export function skipActiveSets(idx, i, { rest = false } = {}) {
+  const A = useStore.getState().S.active
+  const e = A?.entries?.[idx]
+  const spans = e ? skippableSpans(e.sets, i, { rest }) : []
+  if (!spans.length) return false
+  const ui = useUI.getState()
+  const n = setNumberAt(e.sets, i)
+  for (const [start, count] of spans) {
+    const inSpan = j => j != null && j >= start && j < start + count
+    if (ui.work && ((holdAt && holdAt.idx === idx && inSpan(holdAt.i)) || (ui.work.owner && ui.work.owner.idx === idx && inSpan(ui.work.owner.i)))) { holdAt = null; ui.stopWork() }
+    shiftRowRefs(idx, start + count, -count)
+  }
+  const wasOut = e.noProg === true
+  const tokens = spans.slice().reverse().map(([start, count]) => ({ activeId: A.id, idx, entryId: e.id, i: start, rows: structuredClone(e.sets.slice(start, start + count)) }))
+  useStore.getState().update(s => {
+    const en = s.active?.entries?.[idx]
+    if (!en) return
+    en.sets = removeSpans(en.sets, spans)
+    setEntryNoProg(s.active, idx, true)
+  }, true)
+  const msg = rest ? t('Rest of this exercise skipped. It won’t count for progression today.') : t('Set {0} skipped. This exercise won’t count for progression today.', n)
+  ui.toast(msg, { action: t('Undo'), onAction: () => {
+    if (!tokens.every(tok => undoDeleteSet(tok)) || wasOut) return
+    const now = useStore.getState().S.active
+    const at = now?.entries?.findIndex(en => en.id === e.id) ?? -1
+    if (at >= 0) useStore.getState().update(s => setEntryNoProg(s.active, at, false))
+  } })
   return true
 }
 /** Puts a removed set back exactly as it was, at its old place in the same exercise. If the
@@ -1586,6 +1622,7 @@ function ActiveWorkout() {
     onAskCoach: coachGate.ok && hasConsent(S) && !editing && (A.entries[idx]?.sets || []).some(x => !isWarmupRow(x) && !x.done)
       ? () => workoutCoachSheet(idx) : null,
     onRemoveSetAt: i => removeSetAt(idx, i),
+    onSkipSets: editing ? null : (i, rest) => skipActiveSets(idx, i, { rest }),
     onCopySetAt: i => copyActiveSet(idx, i),
     onStartTimed: (i, onFocusProgress) => startTimed(idx, i, onFocusProgress),
     onProgressionSettings: editing ? null : () => openProgressionSettings(idx),

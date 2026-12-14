@@ -3993,4 +3993,9 @@ export default {
   "Synced {0} at {1}": "Zsynchronizowano {0} o {1}",
   "Weigh-in of {0}": "Ważenie {0}",
   "Your Supabase project": "Twój projekt Supabase",
+  "Skip this set": "Pomiń tę serię",
+  "Skip the rest of this exercise": "Pomiń resztę tego ćwiczenia",
+  "Won’t count for progression today": "Dziś nie liczy się do progresji",
+  "Set {0} skipped. This exercise won’t count for progression today.": "Seria {0} pominięta. To ćwiczenie dziś nie liczy się do progresji.",
+  "Rest of this exercise skipped. It won’t count for progression today.": "Reszta ćwiczenia pominięta. Dziś nie liczy się do progresji.",
 }

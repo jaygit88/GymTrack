@@ -3993,4 +3993,9 @@ export default {
   "Synced {0} at {1}": "{0} {1} 已同步",
   "Weigh-in of {0}": "体重 {0}",
   "Your Supabase project": "你的 Supabase 项目",
+  "Skip this set": "跳过这一组",
+  "Skip the rest of this exercise": "跳过本动作剩余的组",
+  "Won’t count for progression today": "今天不计入进阶",
+  "Set {0} skipped. This exercise won’t count for progression today.": "已跳过第 {0} 组。本动作今天不计入进阶。",
+  "Rest of this exercise skipped. It won’t count for progression today.": "已跳过本动作剩余的组。今天不计入进阶。",
 }

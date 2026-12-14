@@ -4072,4 +4072,9 @@ export default {
   "Synced {0} at {1}": "{0} তারিখে {1}-এ সিঙ্ক হয়েছে",
   "Weigh-in of {0}": "{0} ওজন",
   "Your Supabase project": "আপনার Supabase প্রজেক্ট",
+  "Skip this set": "এই সেটটি বাদ দিন",
+  "Skip the rest of this exercise": "এই ব্যায়ামের বাকিটা বাদ দিন",
+  "Won’t count for progression today": "আজ অগ্রগতিতে গণ্য হবে না",
+  "Set {0} skipped. This exercise won’t count for progression today.": "সেট {0} বাদ দেওয়া হয়েছে। এই ব্যায়ামটি আজ অগ্রগতিতে গণ্য হবে না।",
+  "Rest of this exercise skipped. It won’t count for progression today.": "ব্যায়ামের বাকিটা বাদ দেওয়া হয়েছে। আজ এটি অগ্রগতিতে গণ্য হবে না।",
 }
