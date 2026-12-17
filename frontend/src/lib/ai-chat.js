@@ -19,7 +19,7 @@ import { goalKeys } from './measure-change.js'
 import { MEASUREMENT_FIELDS } from './measurements.js'
 import { runGoalOf } from './running.js'
 import { runDistance } from './runs.js'
-import { MEALS, dayEntries, dayTotals, mealTotals, averages, targetsOf, recipeNutrients, recentFoods, nutritionSummary, dayBudget } from './nutrition.js'
+import { MEALS, dayEntries, dayTotals, mealTotals, averages, targetsOf, recipeNutrients, recentFoods, nutritionSummary, dayBudget, dayEstimate } from './nutrition.js'
 import { isoOf } from './format.js'
 import { planForModel, libraryForModel } from './ai-plan.js'
 
@@ -58,6 +58,7 @@ function nutritionContext(S, iso) {
     date: iso,
     eaten: { kcal: tot.kcal, proteinG: tot.protein, carbsG: tot.carbs, fatG: tot.fat },
     meals,
+    ...(dayEstimate(S, iso) ? { estimated: `part of this day is an estimate, not logged food: about ${dayEstimate(S, iso).pct?.kcal}% of the calorie target and ${dayEstimate(S, iso).pct?.protein}% of the protein target (${dayEstimate(S, iso).n.kcal} kcal added)` } : {}),
     ...(tg ? { targets: { kcal: tg.kcal, ...(tg.protein ? { proteinG: tg.protein } : {}),
         ...(budget.earned ? { addedForExerciseKcal: budget.earned, note: `${Math.round(tg.earnBack * 100)}% of what exercise burned goes back on the target` } : {}) },
       left: { kcal: budget.total - tot.kcal, ...(tg.protein ? { proteinG: Math.round(tg.protein - tot.protein) } : {}) } } : {}),

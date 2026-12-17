@@ -3411,3 +3411,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .ai-prop-ex { margin: 0 0 8px; padding-left: 18px; font-size: var(--fs-footnote); line-height: 1.5; }
 .ci-sug-t { font-weight: 600; margin-bottom: 4px; }
 .ci-sug.ignored { opacity: .55; }
+/* The estimate sheet (FoodSheets Estimate): a nutrient and its share of the target, side by side. */
+.est-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; }
+.est-row .stp { flex: 0 0 180px; width: 180px; }
+.est-row > div:first-child { min-width: 0; flex: 1; }

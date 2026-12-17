@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
-import { Button, Section, Row, NumberField, SearchField, TextField, Segmented, Switch } from './ui.jsx'
+import { Button, Section, Row, NumberField, SearchField, TextField, Segmented, Switch, Stepper } from './ui.jsx'
 import { useUI } from '../store/useUI.js'
 import { useStore } from '../store/useStore.js'
 import { MOBILE } from '../lib/mobile.js'
@@ -9,6 +9,7 @@ import { t } from '../lib/i18n.js'
 import {
   MEALS, NUTRIENTS, nutrientsFor, makeEntry, addEntry, removeEntry, updateAmount, recipeNutrients,
   cleanRecipe, recentFoods, suggestTargets, targetsOf, pickNutrients, earnBackOf, EARN_BACK, isFav, toggleFav, proteinNudgeOf,
+  estimateDay, setEstimate, clearEstimate, dayEstimate, usualPcts,
 } from '../lib/nutrition.js'
 import { loadCofid, searchFoods, searchProducts, lookupBarcode } from '../lib/food-sources.js'
 import { addExtra } from '../lib/calories.js'
@@ -185,6 +186,43 @@ function QuickAdd({ close, meal, iso }) {
     }}>{t('Add')}</Button>
   </>
 }
+
+/* ---------- a forgotten day, estimated ---------- */
+
+// "I ate about 110% of my calories and 80% of my protein": the day topped up to those shares of
+// its targets by one estimate entry (lib/nutrition.js estimateDay), so a day you forgot to log
+// still counts in the averages and the weekly check-in.
+function Estimate({ close, iso }) {
+  const S = useStore(s => s.S)
+  const cur = dayEstimate(S, iso)
+  const usual = usualPcts(S, iso)
+  const [kp, setKp] = useState(cur?.pct?.kcal ?? 100)
+  const [pp, setPp] = useState(cur?.pct?.protein ?? 100)
+  const est = estimateDay(S, iso, { kcalPct: kp, proteinPct: pp })
+  const tg = targetsOf(S)
+  if (!est) return <>
+    <h3>{t('Estimate the day')}</h3>
+    <p className="small muted">{t('Set a calorie target first: the estimate is a share of it.')}</p>
+    <Button variant="primary" icon="target" onClick={() => { close(); targetsSheet() }}>{t('Set daily targets')}</Button>
+  </>
+  return <>
+    <h3>{t('Estimate the day')}</h3>
+    <p className="small muted">{t('Forgot to log? Say roughly how much you ate compared with your targets.')}</p>
+    {est.logged.kcal > 0 && <p className="small muted">{t('The {0} kcal you logged count towards it.', fmtNum(Math.round(est.logged.kcal)))}</p>}
+    <div className="est-row">
+      <div><div className="nut-meal-t">{t('Calories')}</div><div className="small muted">{t('About {0} kcal', fmtNum(est.full.kcal))}</div></div>
+      <Stepper ariaLabel={t('Calories')} value={kp} step={5} min={0} max={300} decimal={false} unit="%" onChange={setKp} />
+    </div>
+    {tg.protein > 0 && <div className="est-row">
+      <div><div className="nut-meal-t">{t('Protein')}</div><div className="small muted">{t('About {0} g', fmtNum(Math.round(est.full.protein)))}</div></div>
+      <Stepper ariaLabel={t('Protein')} value={pp} step={5} min={0} max={300} decimal={false} unit="%" onChange={setPp} />
+    </div>}
+    {usual && <><Button variant="tinted" onClick={() => { setKp(usual.kcal); setPp(usual.protein) }}>{t('Like a usual day: {0}% and {1}%', usual.kcal, usual.protein)}</Button><div style={{ height: 8 }} /></>}
+    <Button variant="primary" onClick={() => { update(s => setEstimate(s, iso, { kcalPct: kp, proteinPct: pp }, cur?.id || uid())); close() }}>{t('Save estimate')}</Button>
+    {cur && <><div style={{ height: 8 }} /><Button variant="danger" onClick={() => { update(s => clearEstimate(s, iso)); close() }}>{t('Remove the estimate')}</Button></>}
+  </>
+}
+export const estimateSheet = iso => ui().openSheet(close => <Estimate close={close} iso={iso} />)
 
 /* ---------- exercise added by hand ---------- */
 

@@ -2590,6 +2590,12 @@ export const PT_BR_OVERRIDES = {
   "Skip the rest of this exercise": "Pular o resto deste exercício",
   "Set {0} skipped. This exercise won’t count for progression today.": "Série {0} pulada. Este exercício hoje não conta para a progressão.",
   "Rest of this exercise skipped. It won’t count for progression today.": "Resto do exercício pulado. Hoje não conta para a progressão.",
+  "Forgot the rest? Estimate the day": "Esqueceu o resto? Estime o dia",
+  "Forgot to log? Estimate the day": "Esqueceu de registrar? Estime o dia",
+  "Forgot to log? Say roughly how much you ate compared with your targets.": "Esqueceu de registrar? Diga mais ou menos quanto você comeu em relação às suas metas.",
+  "Save estimate": "Salvar estimativa",
+  "Set a calorie target first: the estimate is a share of it.": "Defina primeiro uma meta de calorias: a estimativa é uma parte dela.",
+  "The {0} kcal you logged count towards it.": "As {0} kcal que você registrou contam.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

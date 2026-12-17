@@ -8,7 +8,8 @@
 //   S.nutritionTargets { kcal, protein, carbs?, fat? } or null
 //
 // A food: { id, src: 'cofid' | 'off' | 'custom', name, per100: Nutrients, serving?: { g, label } }
-// An entry: { id, meal, name, src, ref, grams?, servings?, n: Nutrients, at }. `n` is the snapshot of
+// An entry: { id, meal, name, src, ref, grams?, servings?, n: Nutrients, at }. A day's estimate
+// (estimateEntry) is one more: meal and src 'estimate', with the percentages it was made from. `n` is the snapshot of
 // what was eaten, worked out when it was logged, so a food edited later does not rewrite history.
 // A recipe: { id, name, servings, items: [{ name, src, ref, grams, per100 }] }, eaten by servings.
 // Nutrients: { kcal, protein, carbs, fat, sugars, fibre, satfat, salt } in kcal and grams.
@@ -133,7 +134,7 @@ export function averages(S, days = 7, now = Date.now()) {
 /** Foods and recipes you logged lately, most recent first, each once, with the amount you last had. */
 export function recentFoods(S, n = 30) {
   const all = Object.entries(S?.foodLog || {}).flatMap(([iso, list]) => (list || []).map(e => ({ ...e, iso })))
-    .filter(e => e && e.src !== 'quick').sort((a, b) => (b.at || 0) - (a.at || 0))
+    .filter(e => e && e.src !== 'quick' && e.src !== 'estimate').sort((a, b) => (b.at || 0) - (a.at || 0))
   const seen = new Set(), out = []
   for (const e of all) {
     const key = e.src + ':' + (e.ref || e.name)
@@ -267,4 +268,70 @@ export function proteinNudge(S, iso) {
   }
   options.sort((a, b) => Math.abs(a.p - need) - Math.abs(b.p - need))
   return { need, ideas: options.slice(0, 2).map(o => o.name.split(',')[0]) }
+}
+
+/* ---------- a forgotten day, estimated ---------- */
+
+// For a day you did not log (or logged half of): "about 110% of my calories, 80% of my protein".
+// The estimate is one entry, meal and src 'estimate', that tops what you did log up to those
+// shares of the day's targets, so the totals, the averages and the weekly check-in read the day
+// as eaten. One a day; making it again replaces it. The percentages are kept with it to edit.
+
+export const ESTIMATE_PCTS = [70, 80, 90, 100, 110, 120, 130]
+export const dayEstimate = (S, iso) => dayEntries(S, iso).find(e => e.src === 'estimate') || null
+const loggedTotals = (S, iso) => sum(dayEntries(S, iso).filter(e => e.src !== 'estimate').map(e => e.n))
+
+/**
+ * What the day comes to at those shares of its targets: calories of the day's budget (with the
+ * exercise eaten back, the 100% the Nutrition bar shows), protein of its target, and carbs and
+ * fat, when they have targets, at the calories' share. { full, logged, add }: `add` is what the
+ * estimate entry carries, never below nothing. Null without a calorie target.
+ */
+export function estimateDay(S, iso, { kcalPct = 100, proteinPct = 100 } = {}) {
+  const tg = targetsOf(S), budget = dayBudget(S, iso)
+  if (!tg || !budget) return null
+  const kp = Math.max(0, Number(kcalPct) || 0) / 100, pp = Math.max(0, Number(proteinPct) || 0) / 100
+  const full = { kcal: Math.round(budget.total * kp), protein: tg.protein ? r1(tg.protein * pp) : null,
+    carbs: tg.carbs ? r1(tg.carbs * kp) : null, fat: tg.fat ? r1(tg.fat * kp) : null }
+  const logged = loggedTotals(S, iso)
+  const add = zero()
+  for (const k of ['kcal', 'protein', 'carbs', 'fat']) {
+    if (full[k] == null) continue
+    const v = Math.max(0, full[k] - (logged[k] || 0))
+    add[k] = k === 'kcal' ? Math.round(v) : r1(v)
+  }
+  return { full, logged, add }
+}
+
+/** The day's estimate made, or replaced, at those shares (mutates S). False without targets. */
+export function setEstimate(S, iso, { kcalPct, proteinPct }, id, at = Date.now()) {
+  const est = estimateDay(S, iso, { kcalPct, proteinPct })
+  if (!est) return false
+  clearEstimate(S, iso)
+  addEntry(S, iso, { id, meal: 'estimate', name: 'Estimate', src: 'estimate', ref: null,
+    pct: { kcal: Math.round(Number(kcalPct) || 0), protein: Math.round(Number(proteinPct) || 0) }, n: est.add, at })
+  return true
+}
+
+export function clearEstimate(S, iso) {
+  const e = dayEstimate(S, iso)
+  if (e) removeEntry(S, iso, e.id)
+}
+
+/** Your usual day, as shares of today's targets: the average of the last 14 days logged without
+ *  an estimate, rounded to 5%. Null with fewer than 3 such days or no targets. */
+export function usualPcts(S, iso, now = Date.now()) {
+  const tg = targetsOf(S), budget = dayBudget(S, iso)
+  if (!tg || !budget) return null
+  const days = []
+  for (let i = 1; i <= 14; i++) {
+    const d = new Date(now - i * DAY)
+    const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+    const list = dayEntries(S, key)
+    if (list.length && !list.some(e => e.src === 'estimate')) days.push(dayTotals(S, key))
+  }
+  if (days.length < 3) return null
+  const avg = k => days.reduce((a, n) => a + (n[k] || 0), 0) / days.length
+  const five = x => Math.round(x / 5) * 5
+  return { kcal: five(avg('kcal') / budget.total * 100), protein: tg.protein ? five(avg('protein') / tg.protein * 100) : 100, days: days.length }
 }

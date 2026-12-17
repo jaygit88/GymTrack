@@ -3,8 +3,8 @@ import { useStore } from '../store/useStore.js'
 import Icon from '../components/Icon.jsx'
 import CardHead from '../components/CardHead.jsx'
 import { Button } from '../components/ui.jsx'
-import { findFoodSheet, amountSheet, recipesSheet, targetsSheet, extraBurnSheet, macroLine, MEAL_LABEL } from '../components/FoodSheets.jsx'
-import { MEALS, dayEntries, dayTotals, mealTotals, averages, targetsOf, recipeNutrients, dayBudget, copyMeal } from '../lib/nutrition.js'
+import { findFoodSheet, amountSheet, recipesSheet, targetsSheet, extraBurnSheet, estimateSheet, macroLine, MEAL_LABEL } from '../components/FoodSheets.jsx'
+import { MEALS, dayEntries, dayTotals, mealTotals, averages, targetsOf, recipeNutrients, dayBudget, copyMeal, dayEstimate } from '../lib/nutrition.js'
 import { burnedOn, extraOn, removeExtra, runCalorieInfo, workoutCalories } from '../lib/calories.js'
 import { runsOn, runDistance } from '../lib/runs.js'
 import { todayISO, isoOf, fmtDate, fmtNum, uid } from '../lib/format.js'
@@ -74,6 +74,7 @@ export default function Nutrition() {
   }
   const update = useStore(s => s.update)
   const week = averages(S, 7)
+  const est = dayEstimate(S, iso)
   const label = iso === today ? t('Today') : iso === shift(today, -1) ? t('Yesterday') : fmtDate(iso, true)
   return <div className="narrow">
     <div className="hdr">
@@ -95,6 +96,14 @@ export default function Nutrition() {
       <TargetBar label={t('Carbs')} value={tot.carbs} target={tg?.carbs} unit="g" color="var(--blue)" />
       <TargetBar label={t('Fat')} value={tot.fat} target={tg?.fat} unit="g" color="var(--teal)" />
       {!tg && <div className="ai-actions"><Button size="sm" variant="tinted" icon="target" onClick={targetsSheet}>{t('Set daily targets')}</Button></div>}
+      {/* A forgotten day, estimated as shares of the targets (FoodSheets estimateSheet). */}
+      {tg && (est
+        ? <button className="food-copy" onClick={() => estimateSheet(iso)}>
+          <Icon name="pencil" /> <span>{t('Estimated: {0}% of calories, {1}% of protein', est.pct?.kcal ?? '?', est.pct?.protein ?? '?')}</span>
+        </button>
+        : <button className="food-copy" onClick={() => estimateSheet(iso)}>
+          <Icon name="sparkles" /> {dayEntries(S, iso).length ? t('Forgot the rest? Estimate the day') : t('Forgot to log? Estimate the day')}
+        </button>)}
     </div>
 
     {MEALS.map(meal => {

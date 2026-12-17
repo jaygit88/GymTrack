@@ -83,7 +83,7 @@ create table if not exists food_entries (
   salt numeric,
   primary key (user_id, id)
 );
-comment on table food_entries is 'The food diary: meal is breakfast, lunch, dinner, snacks or recovery (after training); nutrients in grams, kcal in kcal, for the amount eaten.';
+comment on table food_entries is 'The food diary: meal is breakfast, lunch, dinner, snacks or recovery (after training), or estimate for a day the user estimated instead of logging; nutrients in grams, kcal in kcal, for the amount eaten.';
 
 create table if not exists weigh_ins (
   user_id uuid not null references auth.users on delete cascade,

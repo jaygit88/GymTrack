@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   nutrientsFor, sum, recipeNutrients, cleanRecipe, makeEntry, addEntry, removeEntry, updateAmount,
   dayTotals, mealTotals, averages, recentFoods, suggestTargets, targetsOf, nutritionSummary, dayBudget, copyMeal, toggleFav, isFav, proteinNudge, proteinNudgeOf,
+  estimateDay, setEstimate, clearEstimate, dayEstimate, usualPcts, dayEntries,
 } from './nutrition.js'
 
 const oats = { id: 'cofid:oats', src: 'cofid', name: 'Oats', per100: { kcal: 375, protein: 11, carbs: 66, fat: 8, sugars: 1, fibre: 9, satfat: 1.5, salt: 0 } }
@@ -173,5 +174,63 @@ describe('the recovery meal', () => {
     const e = makeEntry({ id: 'a', meal: 'recovery', quick: { name: 'Shake', kcal: 250, protein: 30 } })
     expect(e.meal).toBe('recovery')
     expect(makeEntry({ id: 'b', meal: 'elevenses', quick: { kcal: 100 } }).meal).toBe('snacks')
+  })
+})
+
+describe('estimating a forgotten day', () => {
+  const base = () => ({ workouts: [], runs: [], foodLog: {}, nutritionTargets: { kcal: 2800, protein: 160, carbs: 300, fat: 90, earnBack: 0.5 } })
+  const iso = '2026-12-10'
+
+  it('fills an empty day to the shares of its targets', () => {
+    const S = base()
+    expect(setEstimate(S, iso, { kcalPct: 110, proteinPct: 80 }, 'e1', 1)).toBe(true)
+    expect(dayTotals(S, iso)).toMatchObject({ kcal: 3080, protein: 128, carbs: 330, fat: 99 })
+    expect(dayEstimate(S, iso)).toMatchObject({ id: 'e1', meal: 'estimate', src: 'estimate', pct: { kcal: 110, protein: 80 } })
+    expect(mealTotals(S, iso, 'snacks').kcal).toBe(0)
+  })
+
+  it('tops up what was logged, and making it again replaces it', () => {
+    const S = base()
+    addEntry(S, iso, makeEntry({ id: 'b', meal: 'breakfast', quick: { kcal: 600, protein: 40 } }))
+    setEstimate(S, iso, { kcalPct: 100, proteinPct: 100 }, 'e1')
+    expect(dayTotals(S, iso)).toMatchObject({ kcal: 2800, protein: 160 })
+    setEstimate(S, iso, { kcalPct: 90, proteinPct: 100 }, 'e1')
+    expect(dayEntries(S, iso)).toHaveLength(2)
+    expect(dayTotals(S, iso).kcal).toBe(2520)
+  })
+
+  it('never goes below what was logged', () => {
+    const S = base()
+    addEntry(S, iso, makeEntry({ id: 'b', meal: 'dinner', quick: { kcal: 3000, protein: 200 } }))
+    expect(estimateDay(S, iso, { kcalPct: 100, proteinPct: 100 }).add).toMatchObject({ kcal: 0, protein: 0 })
+  })
+
+  it('counts exercise eaten back in the calories', () => {
+    const S = { ...base(), exerciseLog: { [iso]: [{ id: 'x', name: 'Padel', kcal: 400 }] } }
+    expect(estimateDay(S, iso, { kcalPct: 100 }).full.kcal).toBe(3000)
+  })
+
+  it('needs a calorie target, and clears', () => {
+    expect(estimateDay({ foodLog: {} }, iso, { kcalPct: 100 })).toBeNull()
+    const S = base()
+    setEstimate(S, iso, { kcalPct: 100, proteinPct: 100 }, 'e1')
+    clearEstimate(S, iso)
+    expect(dayEntries(S, iso)).toEqual([])
+  })
+
+  it('stays out of recent foods', () => {
+    const S = base()
+    setEstimate(S, iso, { kcalPct: 100, proteinPct: 100 }, 'e1')
+    expect(recentFoods(S)).toEqual([])
+  })
+
+  it('reads a usual day from recent logged days, leaving estimates out', () => {
+    const S = base()
+    const now = new Date('2026-12-10T12:00:00').getTime()
+    for (const [d, kcal] of [['2026-12-09', 2520], ['2026-12-08', 2800], ['2026-12-07', 3080]]) addEntry(S, d, makeEntry({ id: d, meal: 'lunch', quick: { kcal, protein: 120 } }))
+    setEstimate(S, '2026-12-06', { kcalPct: 200, proteinPct: 200 }, 'e')
+    expect(usualPcts(S, iso, now)).toEqual({ kcal: 100, protein: 75, days: 3 })
+    delete S.foodLog['2026-12-07']
+    expect(usualPcts(S, iso, now)).toBeNull()
   })
 })
